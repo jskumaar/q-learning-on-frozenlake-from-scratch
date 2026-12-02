@@ -151,7 +151,7 @@ def run_greedy_episode(env, policy, seed=None, max_steps=200):
     """Run one greedy episode and return True if the goal was reached."""
     # TODO: reset env, follow policy[state] each step, return bool(success)
     
-    if not seed:
+    if seed:
         state, info = env.reset(seed=seed)
     else:
         state, info = env.reset()
@@ -169,6 +169,13 @@ def run_greedy_episode(env, policy, seed=None, max_steps=200):
     
     return False
 
-# Step 16 - evaluate_success_rate (not yet solved)
-# TODO: implement
+# Step 16 - evaluate_success_rate
+def evaluate_success_rate(env, policy, num_episodes, seed=0, max_steps=200):
+    # TODO: run num_episodes greedy rollouts and return the fraction that reached the goal.        
+
+    success = 0
+    for ep in range(num_episodes):
+        success += bool(run_greedy_episode(env, policy, seed+ep, max_steps))
+
+    return success/num_episodes
 
