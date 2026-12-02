@@ -162,7 +162,7 @@ def run_greedy_episode(env, policy, seed=None, max_steps=200):
         next_state, reward, terminated, truncated, info = env.step(a)
 
         if terminated:
-            return True
+            return bool(terminated and reward > 0)
 
         state = next_state
         
